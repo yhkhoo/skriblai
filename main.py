@@ -56,7 +56,7 @@ async def main():
         close_guess_dialog()
 
 
-if __name__ == "__main__":
+def start():
     log_queue = queue.Queue(-1)
     queue_handler = QueueHandler(log_queue)
     handler = logging.FileHandler("latest.log")
@@ -77,3 +77,7 @@ if __name__ == "__main__":
     asyncio.set_event_loop(loop)
     with loop:
         loop.run_until_complete(main())
+
+
+if __name__ == "__main__":
+    start()
