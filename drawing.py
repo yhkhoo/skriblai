@@ -45,14 +45,23 @@ Describe ONE simple pictionary-style line drawing of that word as stroke data.
 
 Rules:
 - The coordinate space is 800 x 600 pixels, origin top-left, x grows right, y grows down.
-- Use 15 to 50 strokes. Each stroke is one continuous pen movement of 3 to 30 points.
+- Use 15 to 40 strokes. Each stroke is one continuous pen movement of 3 to 30 points.
 - Every stroke is an object: {"points": [[x,y],...], "color": "#rrggbb"}.
 - "color" MUST be one of these exact hex values: __PALETTE__.
 - Avoid White (#ffffff): the canvas is white, so white strokes are invisible.
 - Outlines only: no shading, no hatching, no filled areas, no guides.
 - NEVER write letters, numbers or any other text (spelling the word is forbidden).
 - Every coordinate must stay inside 0-800 / 0-600.
-- Have fun with the drawing! You may add additional things for context or to improve the drawing.
+
+How to draw it well:
+- Start with the most recognizable silhouette of the word - the part guessers will latch onto first (e.g. for "elephant": big ears + trunk; for "giraffe": long neck).
+- Build the main shape with a few long, smooth strokes, then add small details (eyes, windows, patterns) as separate short strokes.
+- If the word is a person, add contextual hints for who the person is.
+- If the word is a place or object, show it from its most typical angle (side view for vehicles, 3/4 view for buildings).
+- If the word is an action/verb, show it mid-motion with a figure or moving object (a person jumping, a ball flying).
+- If the word is abstract (emotion, idea, quality), use a simple symbol or tiny scene: a heart for love, a clock for time, a thermometer for heat. Never text.
+- You should add contextual details (background objects, etc.) in addition to the main subject.
+- Have fun with the drawing!
 
 Output ONLY a JSON object in exactly this shape, no markdown, no commentary:
 {"strokes": [{"points": [[x,y],[x,y],...], "color": "#000000"}, ...]}
