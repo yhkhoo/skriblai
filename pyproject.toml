@@ -8,5 +8,6 @@ dependencies = [
     "httpx>=0.28.1",
     "playwright>=1.60.0",
     "pyside6>=6.11.2",
+    "python-dotenv>=1.2.4",
     "qasync>=0.28.0",
 ]

@@ -4,10 +4,9 @@ import httpx
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from PySide6.QtWidgets import QDialog, QLabel, QPushButton, QVBoxLayout
 
-from config import HEADERS, OPENROUTER_URL
+from config import GUESS_MODEL, GUESS_URL, GUESS_HEADERS
 from drawing import is_drawing
 
-MODEL = "google/gemini-3.6-flash"
 PROMPT = """
 You are playing skribbl.io. Guess the word.
 Format:
@@ -165,11 +164,10 @@ async def request_guesses(data_url: str, hints: str, word_length: str) -> list[s
         logging.info("Sending response to API...")
         response = await client.post(
             timeout=None,
-            url=OPENROUTER_URL,
-            headers=HEADERS,
+            url=GUESS_URL,
+            headers=GUESS_HEADERS,
             json={
-                "model": MODEL,
-                "service_tier": "flex",
+                "model": GUESS_MODEL,
                 "messages": [
                     {
                         "role": "user",
@@ -188,9 +186,6 @@ async def request_guesses(data_url: str, hints: str, word_length: str) -> list[s
                     },
                 ],
                 "reasoning": {"effort": "minimal"},
-                "provider": {
-                    "only": ["google-ai-studio"],
-                },
             },
         )
         logging.info("Response received!")

@@ -5,12 +5,11 @@ import re
 import httpx
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 
-from config import HEADERS, OPENROUTER_URL
+from config import DRAW_MODEL, DRAW_URL, DRAW_HEADERS
 
 # Drawing side: the canvas has a fixed internal resolution of 800x600,
 # everything the model outputs is expressed in that coordinate space.
 CANVAS_WIDTH, CANVAS_HEIGHT = 800, 600
-DRAW_MODEL = "openai/gpt-6-luna:floor"
 MAX_DRAW_POINTS = 1600  # ~24s of drawing at the game's input throttle
 
 # skribbl.io's 26 swatches in the order they appear in the DOM (the page fills
@@ -240,9 +239,9 @@ async def generate_strokes(word, palette, attempts=2):
             async with httpx.AsyncClient() as client:
                 logging.info(f"Requesting drawing strokes (attempt {attempt + 1})...")
                 response = await client.post(
-                    timeout=60,
-                    url=OPENROUTER_URL,
-                    headers=HEADERS,
+                    timeout=None,
+                    url=DRAW_URL,
+                    headers=DRAW_HEADERS,
                     json=payload,
                 )
             if response.status_code != 200:
